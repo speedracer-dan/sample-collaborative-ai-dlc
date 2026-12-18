@@ -24,9 +24,11 @@ export const CATEGORY_DOT: Record<ReplayCategory, string> = {
   other: 'bg-zinc-400',
 };
 
-const LANE_HEIGHT = 46;
+const LANE_HEIGHT = 56;
+const LANE_CENTER = LANE_HEIGHT / 2;
+const BAR_HEIGHT = 18;
 const AXIS_HEIGHT = 30;
-const LABEL_WIDTH = 200;
+const LABEL_WIDTH = 224;
 /** Space left of the first instant, so the first bubble is not clipped. */
 const PAD = 20;
 /** Gaps shorter than this are not worth a marker. */
@@ -69,7 +71,7 @@ const Bubble = memo(function Bubble({
       aria-label={item.label}
       title={item.label}
       onClick={() => onSelect(item)}
-      style={{ left: x, top: 23 + offset }}
+      style={{ left: x, top: LANE_CENTER + offset }}
       className={cn(
         'absolute z-10 grid size-5 -translate-x-1/2 -translate-y-1/2 place-content-center rounded-full border-2 border-background text-2xs font-bold leading-none text-black ring-1 ring-inset ring-black/10',
         CATEGORY_DOT[item.category],
@@ -128,18 +130,31 @@ export function ReplayBoard({
     return { left: PAD + visual * perVis, t: scale.toReal(visual) };
   });
 
-  const renderLane = (lane: ReplayLane) => {
+  // The lane of the open pause point, or of the selected bubble, is marked in both columns.
+  const focusId = activeId ?? selectedId;
+  const focusLaneId = focusId
+    ? model.lanes.find((lane) => lane.items.some((item) => item.id === focusId))?.id
+    : undefined;
+
+  const renderLane = (lane: ReplayLane, index: number) => {
     let prevX = -Infinity;
     let flip = 0;
     return (
-      <div key={lane.id} className="relative border-b" style={{ height: LANE_HEIGHT }}>
+      <div
+        key={lane.id}
+        className={cn(
+          'relative border-b',
+          lane.id === focusLaneId ? 'bg-amber-500/15' : index % 2 === 1 && 'bg-muted/40',
+        )}
+        style={{ height: LANE_HEIGHT }}
+      >
         {lane.bars.map((bar) => {
           const x0 = x(bar.from);
           const w = Math.max(Math.min(playheadX, x(bar.to)) - x0, 2);
           return playheadX < x0 ? null : (
             <div
               key={`bar-${bar.from}`}
-              style={{ left: x0, width: w, top: 15, height: 16 }}
+              style={{ left: x0, width: w, top: LANE_CENTER - BAR_HEIGHT / 2, height: BAR_HEIGHT }}
               className={cn(
                 'absolute rounded-full border',
                 bar.failed
@@ -159,8 +174,8 @@ export function ReplayBoard({
               style={{
                 left: x0,
                 width: w,
-                top: 15,
-                height: 16,
+                top: LANE_CENTER - BAR_HEIGHT / 2,
+                height: BAR_HEIGHT,
                 backgroundImage:
                   'repeating-linear-gradient(135deg, rgb(245 158 11 / 0.45) 0 5px, transparent 5px 10px)',
               }}
@@ -197,15 +212,20 @@ export function ReplayBoard({
       style={{ ['--replay-labels' as string]: `${LABEL_WIDTH}px` }}
     >
       <div className="sticky left-0 z-20 border-r bg-card" style={{ paddingTop: AXIS_HEIGHT }}>
-        {model.lanes.map((lane) => (
+        {model.lanes.map((lane, index) => (
           <div
             key={lane.id}
-            className="flex flex-col justify-center overflow-hidden border-b px-3"
+            className={cn(
+              'flex flex-col justify-center overflow-hidden border-b border-l-4 px-3',
+              lane.id === focusLaneId
+                ? 'border-l-amber-500 bg-amber-500/15'
+                : cn('border-l-transparent', index % 2 === 1 && 'bg-muted/40'),
+            )}
             style={{ height: LANE_HEIGHT }}
             title={`${lane.name}${lane.sub ? `\n${lane.sub}` : ''}`}
           >
-            <span className="truncate text-sm">{lane.name}</span>
-            <span className="truncate text-[11px] text-muted-foreground">{lane.sub}</span>
+            <span className="truncate text-sm font-medium">{lane.name}</span>
+            <span className="truncate text-xs text-muted-foreground">{lane.sub}</span>
           </div>
         ))}
       </div>
