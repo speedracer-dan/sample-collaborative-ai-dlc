@@ -146,6 +146,18 @@ The intent sits in the middle of the canvas and the records it contains arrange 
 - **Moving around.** Drag to pan (the map glides on when released), scroll or pinch to zoom, and double-click a record to bring it to the middle at full size. Press `0` to see the whole map; zoomed far out, cards become tiles in the colour of their type. The minimap (**View** menu, or `M`) can be pressed or dragged to move the view; it needs a window at least 768 px wide, so a phone has none.
 - Press `?` on the canvas for all keyboard shortcuts. When the operating system is set to reduce motion, the view and the cards change place without animation.
 
+## Replay a run
+
+Open **Replay** from the **Intent actions** menu (⋯), next to **Audit**, to watch a whole intent again, or to review it after the fact, without scrolling through the timeline. It uses the same records as the Workspace and Execution views and changes nothing.
+
+The board has one row per stage (and per unit during parallel construction), plus a **Run** row for workspace setup, fan-in and delivery. A bar shows how long each stage ran. A striped segment is time spent waiting for a person. Every event is a bubble in a colour for its kind (stage, question or approval, review, document, steering, Git or delivery, error), and bubbles that belong to a person show their initial. Bubbles appear as the playhead passes them. Select one for its details; the panel beside the board also lists the activity so far, newest first.
+
+- **Play, pause and scrub.** ▶ plays the run in 20 seconds to 3 minutes, whichever you choose. Drag the slider to any moment, or step to the previous and next event. **Space** plays and pauses, **←** and **→** step, and **Zoom** widens the board. The kind filters hide events you do not want to follow.
+- **Compress idle gaps** (on by default) shortens any stretch with no activity longer than four minutes, such as an overnight wait for an approval, so the activity either side of it stays readable. A dashed line marks each squashed stretch longer than 20 minutes with its real length.
+- **Pause at human input** (on by default) stops playback whenever a person answered a question, approved or declined a gate, steered the run, or sent PR review comments to an agent. The card shows what was **requested** (the question and its options, or the approval prompt, and when), the **response** (who answered, when, how long after the request, which options they chose, any written answer, the decision, and notes such as learnings) and, for PR review feedback, the **outcome**: the comments in the order they were written with their file and line, the commit the agent pushed and the files it changed. **Continue** (or **Enter**) resumes. **Play without pausing** switches the option off. Scrubbing back to before a decision makes playback stop at it again.
+
+Replay shows people by name, and your own actions as "you". It needs no setup. A run that has only just started shows what exists so far. The review comments on a PR-review decision are the ones that were selected under **Address feedback**; a run recorded before that record was kept shows the decision without the comments.
+
 ## The audit page
 
 On **Workspace** or **Execution**, open the **Intent actions** menu (⋯) and choose

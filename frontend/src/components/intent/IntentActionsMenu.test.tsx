@@ -16,6 +16,7 @@ function renderMenu(props: Partial<IntentActionsMenuProps> = {}) {
     onReshape: vi.fn(),
     onExport: vi.fn(),
     onAudit: vi.fn(),
+    onReplay: vi.fn(),
     onCancel: vi.fn(() => Promise.resolve()),
     onDelete: vi.fn(() => Promise.resolve()),
   };
@@ -45,13 +46,19 @@ describe('IntentActionsMenu', () => {
       'Reshape remaining stages',
       'Download workspace',
       'Audit',
+      'Replay',
       'Cancel run',
       'Delete intent',
     ]);
   });
 
   it('renders only the items whose handler is provided', async () => {
-    renderMenu({ onReshape: undefined, onExport: undefined, onDelete: undefined });
+    renderMenu({
+      onReshape: undefined,
+      onExport: undefined,
+      onReplay: undefined,
+      onDelete: undefined,
+    });
     await openMenu();
     expect(menuItemNames()).toEqual(['Intent configuration', 'Audit', 'Cancel run']);
   });
@@ -64,6 +71,9 @@ describe('IntentActionsMenu', () => {
     await openMenu();
     await userEvent.click(screen.getByRole('menuitem', { name: 'Audit' }));
     expect(handlers.onAudit).toHaveBeenCalledTimes(1);
+    await openMenu();
+    await userEvent.click(screen.getByRole('menuitem', { name: 'Replay' }));
+    expect(handlers.onReplay).toHaveBeenCalledTimes(1);
     expect(screen.queryByRole('alertdialog')).toBeNull();
   });
 
@@ -227,6 +237,7 @@ describe('IntentActionsMenu', () => {
     await openMenu();
     expect(menuItemNames().slice(3)).toEqual([
       'Audit',
+      'Replay',
       'Rerun intent with another AI-DLC version',
       'Cancel run',
       'Delete intent',

@@ -425,6 +425,7 @@ function IntentOverview() {
                 onExport={workspaceExport.open}
                 exportDisabledReason={workspaceExport.disabledReason}
                 onAudit={() => navigate(`${workPath}/audit`)}
+                onReplay={() => navigate(`${workPath}/replay`)}
                 onNewVersion={pinningEnabled ? () => navigate(newVersionPath) : undefined}
                 onCancel={canCancel ? handleCancel : undefined}
                 onDelete={canDelete ? handleDelete : undefined}

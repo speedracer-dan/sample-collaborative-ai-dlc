@@ -46,5 +46,6 @@ export const IntentObservabilityPage = lazyWithPreload(
 );
 export const IntentGraphPage = lazyWithPreload(() => import('@/pages/IntentGraphPage'));
 export const IntentAuditPage = lazyWithPreload(() => import('@/pages/IntentAuditPage'));
+export const IntentReplayPage = lazyWithPreload(() => import('@/pages/IntentReplayPage'));
 export const AccountSettings = lazyWithPreload(() => import('@/pages/AccountSettings'));
 export const NotFound = lazyWithPreload(() => import('@/pages/NotFound'));

@@ -30,6 +30,7 @@ const pages = vi.hoisted(() => {
     'IntentObservabilityPage',
     'IntentGraphPage',
     'IntentAuditPage',
+    'IntentReplayPage',
     'AccountSettings',
     'NotFound',
   ] as const;
@@ -102,6 +103,7 @@ describe('APP_ROUTES', () => {
       ['/space/:projectId/intent/:intentId/graph', 'IntentGraphPage', null, null],
       ['/space/:projectId/intent/:intentId/observability', 'IntentObservabilityPage', null, null],
       ['/space/:projectId/intent/:intentId/audit', 'IntentAuditPage', null, null],
+      ['/space/:projectId/intent/:intentId/replay', 'IntentReplayPage', null, null],
       ['/space/:projectId/intent/:intentId/review/:humanTaskId', 'IntentView', null, null],
       ['/space/:projectId/intent/:intentId', 'IntentView', null, null],
       [
@@ -133,6 +135,7 @@ describe('APP_ROUTES', () => {
       '/space/p1/intent/i1/graph',
       '/space/p1/intent/i1/observability',
       '/space/p1/intent/i1/audit',
+      '/space/p1/intent/i1/replay',
       '/space/p1/intent/i1/compose',
     ];
     for (const href of samples) expect(criticalKeys(href).length).toBeLessThanOrEqual(3);
@@ -212,6 +215,7 @@ describe('route descriptors use the page factories', () => {
     ['/space/p1/intent/i1/review/h1', [intentDetailQuery('p1', 'i1').queryKey]],
     ['/space/p1/intent/i1/observability', [intentDetailQuery('p1', 'i1').queryKey]],
     ['/space/p1/intent/i1/audit', [intentDetailQuery('p1', 'i1').queryKey]],
+    ['/space/p1/intent/i1/replay', [intentDetailQuery('p1', 'i1').queryKey]],
     ['/space/p1/intent/i1/compose', [intentDetailQuery('p1', 'i1').queryKey]],
     ['/space/p1/intent/i1/graph', [intentDetailQuery('p1', 'i1').queryKey]],
   ])('%s critical keys', (href, keys) => {

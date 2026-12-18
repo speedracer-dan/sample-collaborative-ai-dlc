@@ -323,6 +323,9 @@ function buildBreadcrumbs(
     } else if (pathname.endsWith('/audit')) {
       crumbs.push({ label: intentLabel, href: intentHref });
       crumbs.push({ label: 'Audit' });
+    } else if (pathname.endsWith('/replay')) {
+      crumbs.push({ label: intentLabel, href: intentHref });
+      crumbs.push({ label: 'Replay' });
     } else if (pathname.endsWith('/graph')) {
       crumbs.push({ label: intentLabel, href: intentHref });
       crumbs.push({ label: 'Graph' });

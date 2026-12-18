@@ -2,6 +2,7 @@ import * as React from 'react';
 import {
   Download,
   GitBranch,
+  History,
   Loader2,
   Milestone,
   MoreHorizontal,
@@ -226,6 +227,8 @@ export interface IntentActionsMenuProps {
   /** When set, "Download workspace" is shown disabled with this reason. */
   exportDisabledReason?: string;
   onAudit?: () => void;
+  /** Opens the replay of the run: a scrubbable timeline with pauses at human input. */
+  onReplay?: () => void;
   /** Opens a new intent prefilled from this one; never migrates the existing run. */
   onNewVersion?: () => void;
   /**
@@ -252,6 +255,7 @@ export function IntentActionsMenu({
   onExport,
   exportDisabledReason,
   onAudit,
+  onReplay,
   onNewVersion,
   onCancel,
   onDelete,
@@ -284,7 +288,7 @@ export function IntentActionsMenu({
   };
 
   const hasPrimary = Boolean(
-    onConfiguration || onReshape || onExport || onAudit || onNewVersion || extraItems,
+    onConfiguration || onReshape || onExport || onAudit || onReplay || onNewVersion || extraItems,
   );
   const runActions: IntentRunActionItemsProps = {
     intent,
@@ -381,6 +385,12 @@ export function IntentActionsMenu({
             <DropdownMenuItem onSelect={afterClose(onAudit)}>
               <ScrollText aria-hidden="true" />
               Audit
+            </DropdownMenuItem>
+          ) : null}
+          {onReplay ? (
+            <DropdownMenuItem onSelect={afterClose(onReplay)}>
+              <History aria-hidden="true" />
+              Replay
             </DropdownMenuItem>
           ) : null}
           {onNewVersion ? (

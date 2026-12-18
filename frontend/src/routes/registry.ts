@@ -194,6 +194,12 @@ export const APP_ROUTES: readonly RouteEntry[] = [
     heavy: heavyIntent,
   },
   {
+    path: '/space/:projectId/intent/:intentId/replay',
+    page: pages.IntentReplayPage,
+    critical: intentCritical,
+    heavy: heavyIntent,
+  },
+  {
     path: '/space/:projectId/intent/:intentId/review/:humanTaskId',
     page: pages.IntentView,
     critical: intentCritical,

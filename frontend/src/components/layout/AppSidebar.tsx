@@ -160,13 +160,13 @@ export function AppSidebar({ onCreateSpace, variant = 'inline' }: AppSidebarProp
   const onComposePage = location.pathname.endsWith('/compose');
   const showIntentTabs = !!intentId && !onComposePage;
 
-  // Audit is not one of the section tabs: highlight none of them there.
+  // Audit and Replay are not section tabs: highlight none of them there.
   const currentSection: IntentSection | null = showIntentTabs
     ? location.pathname.endsWith('/graph')
       ? 'graph'
       : location.pathname.endsWith('/observability')
         ? 'overview'
-        : location.pathname.endsWith('/audit')
+        : location.pathname.endsWith('/audit') || location.pathname.endsWith('/replay')
           ? null
           : 'work'
     : null;

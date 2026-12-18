@@ -525,6 +525,7 @@ export default function IntentView() {
               }}
               exportDisabledReason={workspaceExport.disabledReason}
               onAudit={() => navigate(`/space/${projectId}/intent/${intentId}/audit`)}
+              onReplay={() => navigate(`/space/${projectId}/intent/${intentId}/replay`)}
               onNewVersion={
                 pinningEnabled
                   ? () =>
