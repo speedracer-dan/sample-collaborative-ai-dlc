@@ -2058,6 +2058,16 @@ Building-block bodies are methodology markdown and sensor scripts. They legitima
 
 The two rules still block in every other request body, and the other body rules (`GenericRFI_BODY`, `EC2MetaDataSSRF_BODY`) block everywhere. A block write still goes through every other managed rule, and needs the `platform-admin` group. The two rules add to the ACLs' monthly rule charge.
 
+### Reporting lake
+
+An optional change log of intent execution in S3, queryable through Athena views, is disabled by default. To create it, set:
+
+```hcl
+reporting_enabled = true
+```
+
+Then run the one-off backfill. See [Reporting lake](../using-the-platform/reporting.md) for the backfill, the settings, and the views.
+
 ### Custom domain
 
 Entirely optional. Without it the application is served on the CloudFront-assigned `*.cloudfront.net` domain, which needs no certificate and no DNS.

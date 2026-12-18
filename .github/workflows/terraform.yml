@@ -186,5 +186,8 @@ jobs:
         with:
           node-version: 24
 
+
+      - name: Reporting lake configuration tests (mock providers)
+        run: terraform test -filter=tests/reporting.tftest.hcl
       - name: Lambda packaging on clean runners (mock AWS)
         run: terraform test -filter=tests/lambda-packaging.tftest.hcl -parallelism=2
