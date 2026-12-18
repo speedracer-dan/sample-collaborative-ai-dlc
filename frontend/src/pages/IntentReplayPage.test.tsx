@@ -168,6 +168,8 @@ describe('IntentReplayPage', () => {
     expect(card.textContent).toContain('2–3');
     expect(card.textContent).toContain('Sample data only.');
     expect(screen.getByRole('button', { name: 'Play' })).toBeTruthy();
+    // The lane that asked is marked while its pause is open, and only that lane.
+    expect(document.querySelectorAll('.border-l-amber-500')).toHaveLength(1);
 
     // Continuing runs to the second stop: the approval.
     fireEvent.click(screen.getByRole('button', { name: /Continue/ }));
@@ -177,6 +179,7 @@ describe('IntentReplayPage', () => {
     expect(card.textContent).toContain('2 of 2');
     expect(card.textContent).toContain('Approve Requirements analysis?');
     expect(card.textContent).toContain('approve');
+    expect(document.querySelectorAll('.border-l-amber-500')).toHaveLength(1);
 
     // After the last stop it plays on to the end without stopping again.
     fireEvent.click(screen.getByRole('button', { name: /Continue/ }));
