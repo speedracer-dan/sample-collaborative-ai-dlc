@@ -188,6 +188,35 @@ describe('IntentReplayPage', () => {
     expect(screen.getByRole('button', { name: 'Play' })).toBeTruthy();
   });
 
+  it('replays the gate-only approval once with its original wait after seeking between decisions', () => {
+    renderPage();
+    const position = screen.getByRole('slider', {
+      name: 'Position in the run',
+    }) as HTMLInputElement;
+    fireEvent.click(screen.getByRole('button', { name: 'Play' }));
+    advance(60);
+    expect(humanCard()?.textContent).toContain('How many cars?');
+    const question = position.valueAsNumber;
+
+    fireEvent.click(screen.getByRole('button', { name: /Continue/ }));
+    advance(60);
+    expect(humanCard()?.textContent).toContain('after 5 minutes');
+
+    // Use the displayed positions so this also works with idle gaps compressed.
+    const between = Math.round((question + position.valueAsNumber) / 2);
+    fireEvent.change(position, { target: { value: String(between) } });
+    expect(humanCard()).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: 'Play' }));
+    advance(60);
+    expect(humanCard()?.textContent).toContain('Approve Requirements analysis?');
+    expect(humanCard()?.textContent).toContain('after 5 minutes');
+
+    fireEvent.click(screen.getByRole('button', { name: /Continue/ }));
+    advance(60);
+    expect(humanCard()).toBeNull();
+    expect(position.value).toBe(position.max);
+  });
+
   it('plays straight through when pausing is switched off', () => {
     renderPage();
     fireEvent.click(screen.getByRole('switch', { name: 'Pause at human input' }));
